@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>EV Fleet</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="./src/styles/style.css">
+
+</head>
+
+<body>
+
+<!-- THREEJS SCENE -->
+<div id="scene-container"></div>
+
+<!-- WIND EFFECT -->
+<div id="wind"></div>
+
+<!-- NAVBAR -->
+<nav>
+    <div class="logo">EV FLEET</div>
+    <ul>
+        <li>Home</li>
+        <li>About</li>
+    </ul>
+</nav>
+
+<!-- LOGIN CARD -->
+<div class="login-card" id="loginCard">
+
+    <h2>Welcome Back</h2>
+    <p>Access your EV Fleet dashboard.</p>
+
+    <input type="text" placeholder="Username">
+    <input type="password" placeholder="Password">
+
+    <div class="options">
+        <label class="remember">
+            <input type="checkbox">
+            <span>Remember me</span>
+        </label>
+        <a href="#">Forgot Password?</a>
+    </div>
+
+    <button class="login-btn">Sign In</button>
+
+    <div class="divider"><span>OR CONTINUE WITH</span></div>
+
+    <div class="socials">
+        <button class="social-btn">Google</button>
+        <button class="social-btn">GitHub</button>
+    </div>
+
+    <div class="switch-container">
+        <span>Don't have an account?</span>
+        <button class="switch-btn" type="button" id="showSignup">Create Account →</button>
+    </div>
+
+</div>
+
+<!-- SIGNUP CARD -->
+<div class="signup-card" id="signupCard">
+
+    <h2>Create Account</h2>
+    <p>Join the EV Fleet platform.</p>
+
+    <input type="text" placeholder="Full Name">
+    <input type="email" placeholder="Email Address">
+    <input type="password" placeholder="Password">
+    <input type="password" placeholder="Confirm Password">
+
+    <button class="login-btn">Create Account</button>
+
+    <div class="divider"><span>OR CONTINUE WITH</span></div>
+
+    <div class="socials">
+        <button class="social-btn">Google</button>
+        <button class="social-btn">GitHub</button>
+    </div>
+
+    <div class="switch-container">
+        <span>Already have an account?</span>
+        <button class="switch-btn" type="button" id="showLogin">← Back To Login</button>
+    </div>
+
+</div>
+
+<script type="module" src="./src/js/main.js"></script>
+
+</body>
+</html>

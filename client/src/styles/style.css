@@ -1,0 +1,401 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    overflow:hidden;
+    font-family:'Inter',sans-serif;
+    background:#000;
+    color:white;
+}
+
+#scene-container{
+    position:fixed;
+    inset:0;
+    z-index:0;
+}
+
+/* ===================================
+   NAVBAR
+=================================== */
+
+nav{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    padding:30px 60px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    z-index:100;
+}
+
+.logo{
+    font-size:24px;
+    font-weight:800;
+    letter-spacing:4px;
+    transition:transform .8s ease;
+    transform:translateX(0);
+}
+
+.signup-active .logo{
+    transform:translateX(1120px);
+}
+
+.signup-active .login-card{
+    opacity:0;
+    pointer-events:none;
+    visibility:hidden;
+    transform:translateY(-50%) translateX(-220px);
+}
+
+.signup-active .signup-card{
+    opacity:1;
+    pointer-events:auto;
+    visibility:visible;
+    transform:translateY(-50%) translateX(0);
+}
+
+nav ul{
+    display:flex;
+    gap:40px;
+    list-style:none;
+}
+
+nav li{
+    cursor:pointer;
+    opacity:.8;
+    transition:.3s;
+}
+
+nav li:hover{
+    opacity:1;
+}
+
+/* ===================================
+   WIND
+=================================== */
+
+#wind{
+    position:fixed;
+    inset:0;
+    opacity:0;
+    pointer-events:none;
+    z-index:999;
+}
+
+.wind-active{
+    opacity:1;
+    backdrop-filter:blur(2px);
+    background:repeating-linear-gradient(
+        -15deg,
+        transparent,
+        transparent 12px,
+        rgba(255,255,255,.35) 18px,
+        transparent 24px
+    );
+    animation:windMove .08s linear infinite;
+}
+
+@keyframes windMove{
+    from{ background-position:0 0; }
+    to{ background-position:1200px 0; }
+}
+
+/* ===================================
+   CARD BASE
+=================================== */
+
+.login-card,
+.signup-card{
+    width:430px;
+    padding:40px;
+    position:absolute;
+    top:50%;
+    border-radius:32px;
+    z-index:100;
+    overflow:hidden;
+    background:linear-gradient(135deg, rgba(255,255,255,.10), rgba(255,255,255,.02));
+    backdrop-filter:blur(35px);
+    border:1px solid rgba(255,255,255,.08);
+    box-shadow:
+        0 30px 80px rgba(0,0,0,.55),
+        inset 0 1px 0 rgba(255,255,255,.08);
+    transition:transform 1s ease, opacity 1s ease;
+}
+
+/* glow */
+.login-card::before,
+.signup-card::before{
+    content:"";
+    position:absolute;
+    top:-120px;
+    left:-120px;
+    width:250px;
+    height:250px;
+    border-radius:50%;
+    background:radial-gradient(rgba(255,255,255,.15), transparent);
+    filter:blur(25px);
+}
+
+.login-card::after,
+.signup-card::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:32px;
+    pointer-events:none;
+    border:1px solid rgba(255,255,255,.04);
+}
+
+/* ===================================
+   LOGIN CARD
+=================================== */
+
+.login-card{
+    right:60px;
+    left:auto;
+    opacity:1;
+    pointer-events:auto;
+    visibility:visible;
+    transform:translateY(-50%) translateX(0);
+}
+
+/* ===================================
+   SIGNUP CARD
+=================================== */
+
+.signup-card{
+    left:60px;
+    right:auto;
+    opacity:0;
+    pointer-events:none;
+    visibility:hidden;
+    transform:translateY(-50%) translateX(-220px);
+}
+
+/* ===================================
+   TEXT
+=================================== */
+
+.login-card h2,
+.signup-card h2{
+    font-size:36px;
+    font-weight:700;
+    margin-bottom:10px;
+    letter-spacing:-1px;
+}
+
+.login-card p,
+.signup-card p{
+    font-size:14px;
+    margin-bottom:25px;
+    color:rgba(255,255,255,.65);
+}
+
+/* ===================================
+   INPUTS
+=================================== */
+
+.login-card input,
+.signup-card input{
+    width:100%;
+    height:58px;
+    margin-bottom:16px;
+    padding:0 20px;
+    border:none;
+    outline:none;
+    border-radius:16px;
+    color:white;
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.08);
+    transition:.3s;
+}
+
+.login-card input::placeholder,
+.signup-card input::placeholder{
+    color:rgba(255,255,255,.45);
+}
+
+.login-card input:focus,
+.signup-card input:focus{
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.18);
+    box-shadow:0 0 25px rgba(255,255,255,.08);
+}
+
+/* ===================================
+   OPTIONS
+=================================== */
+
+.options{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin:10px 0 24px;
+}
+
+.remember{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    color:rgba(255,255,255,.65);
+}
+
+.remember input{
+    width:18px !important;
+    height:18px !important;
+    margin:0 !important;
+    accent-color:white;
+}
+
+.options a{
+    text-decoration:none;
+    color:white;
+    opacity:.7;
+    transition:.3s;
+}
+
+.options a:hover{
+    opacity:1;
+}
+
+/* ===================================
+   MAIN BUTTON
+=================================== */
+
+.login-btn{
+    width:100%;
+    height:60px;
+    border:none;
+    border-radius:18px;
+    cursor:pointer;
+    font-size:16px;
+    font-weight:700;
+    color:black;
+    background:linear-gradient(135deg, #ffffff, #d9d9d9);
+    transition:.3s;
+}
+
+.login-btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 15px 40px rgba(255,255,255,.18);
+}
+
+/* ===================================
+   DIVIDER
+=================================== */
+
+.divider{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin:25px 0;
+}
+
+.divider::before,
+.divider::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background:rgba(255,255,255,.08);
+}
+
+.divider span{
+    font-size:12px;
+    color:rgba(255,255,255,.45);
+}
+
+/* ===================================
+   SOCIALS
+=================================== */
+
+.socials{
+    display:flex;
+    gap:12px;
+}
+
+.social-btn{
+    flex:1;
+    height:52px;
+    border:none;
+    border-radius:14px;
+    cursor:pointer;
+    color:white;
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.08);
+    transition:.3s;
+}
+
+.social-btn:hover{
+    background:rgba(255,255,255,.10);
+}
+
+/* ===================================
+   SWITCH SECTION
+=================================== */
+
+.switch-container{
+    margin-top:20px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:10px;
+}
+
+.switch-container span{
+    font-size:13px;
+    color:rgba(255,255,255,.5);
+}
+
+.switch-btn{
+    background:none;
+    border:none;
+    color:white;
+    cursor:pointer;
+    font-weight:600;
+    font-size:15px;
+    transition:.3s;
+}
+
+.switch-btn:hover{
+    transform:translateX(6px);
+    opacity:.8;
+}
+
+/* ===================================
+   MOBILE
+=================================== */
+
+@media(max-width:1000px){
+    .login-card,
+    .signup-card{
+        width:90%;
+        max-width:420px;
+    }
+
+    .login-card,
+    .signup-active .login-card{
+        left:50%;
+        right:auto;
+        transform:translate(-50%,-50%);
+    }
+
+    .signup-card,
+    .signup-active .signup-card{
+        left:50%;
+        right:auto;
+        transform:translate(-50%,-50%) translateX(-120px);
+    }
+
+    nav ul{
+        display:none;
+    }
+
+    .signup-active nav{
+        justify-content:center;
+    }
+}

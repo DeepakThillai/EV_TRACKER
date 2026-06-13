@@ -1,0 +1,125 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Inter',sans-serif;
+    background:linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    color:white;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.container{
+    max-width:1200px;
+    width:90%;
+    text-align:center;
+}
+
+.header{
+    margin-bottom:60px;
+}
+
+.logo{
+    font-size:32px;
+    font-weight:800;
+    letter-spacing:4px;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    font-size:18px;
+    opacity:0.8;
+    margin-bottom:30px;
+}
+
+.dashboard-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
+    gap:30px;
+    margin-bottom:40px;
+}
+
+.card{
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(35px);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:20px;
+    padding:40px;
+    transition:all 0.3s ease;
+}
+
+.card:hover{
+    background:rgba(255,255,255,0.08);
+    transform:translateY(-5px);
+}
+
+.card h3{
+    font-size:24px;
+    margin-bottom:15px;
+}
+
+.card p{
+    opacity:0.7;
+    font-size:14px;
+    line-height:1.6;
+}
+
+.user-info{
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(35px);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:20px;
+    padding:30px;
+    margin-bottom:40px;
+    text-align:left;
+}
+
+.user-field{
+    margin-bottom:20px;
+}
+
+.user-field label{
+    display:block;
+    font-size:12px;
+    opacity:0.6;
+    margin-bottom:5px;
+    text-transform:uppercase;
+    letter-spacing:1px;
+}
+
+.user-field value{
+    display:block;
+    font-size:18px;
+    font-weight:600;
+}
+
+.button{
+    background:linear-gradient(135deg, #ffffff, #d9d9d9);
+    color:black;
+    border:none;
+    padding:15px 40px;
+    border-radius:12px;
+    font-weight:600;
+    cursor:pointer;
+    transition:all 0.3s ease;
+}
+
+.button:hover{
+    transform:translateY(-2px);
+    box-shadow:0 10px 30px rgba(255,255,255,0.2);
+}
+
+.button-secondary{
+    background:rgba(255,255,255,0.1);
+    color:white;
+    margin-left:10px;
+}
+
+.button-secondary:hover{
+    background:rgba(255,255,255,0.15);
+}

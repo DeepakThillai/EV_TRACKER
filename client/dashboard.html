@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>EV Fleet - Dashboard</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="./src/styles/dashboard.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <div class="logo">EV FLEET</div>
+        <div class="subtitle">Dashboard</div>
+    </div>
+
+    <div class="user-info">
+        <div class="user-field">
+            <label>User Name</label>
+            <value id="userFullName">-</value>
+        </div>
+        <div class="user-field">
+            <label>Email Address</label>
+            <value id="userEmail">-</value>
+        </div>
+    </div>
+
+    <div class="dashboard-grid">
+        <div class="card">
+            <h3>🚗 My Fleet</h3>
+            <p>Manage your electric vehicles and track their performance metrics.</p>
+        </div>
+        <div class="card">
+            <h3>⚡ Charging</h3>
+            <p>Find charging stations and schedule your charging sessions.</p>
+        </div>
+        <div class="card">
+            <h3>📊 Analytics</h3>
+            <p>View detailed analytics about your vehicle usage and trips.</p>
+        </div>
+        <div class="card">
+            <h3>🛠️ Maintenance</h3>
+            <p>Schedule and track vehicle maintenance and service records.</p>
+        </div>
+        <div class="card">
+            <h3>💰 Billing</h3>
+            <p>Manage subscription plans and view billing information.</p>
+        </div>
+        <div class="card">
+            <h3>⚙️ Settings</h3>
+            <p>Configure account preferences and security settings.</p>
+        </div>
+    </div>
+
+    <div>
+        <button class="button" onclick="logout()">Logout</button>
+    </div>
+
+</div>
+
+<script>
+    window.addEventListener('DOMContentLoaded', () => {
+        const user = JSON.parse(localStorage.getItem('user'));
+
+        if (!user) {
+            window.location.href = '/index.html';
+            return;
+        }
+
+        document.getElementById('userFullName').textContent = user.fullName;
+        document.getElementById('userEmail').textContent = user.email;
+    });
+
+    function logout() {
+        localStorage.removeItem('user');
+        localStorage.removeItem('userId');
+        window.location.href = '/index.html';
+    }
+</script>
+
+</body>
+</html>
